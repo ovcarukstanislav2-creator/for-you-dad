@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Щиток поваги — для баті</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#27303f,#0d1016);color:#eef2f7;display:flex;justify-content:center;padding:24px 12px}
+.p{width:100%;max-width:480px;background:#1a202c;border:1px solid #333f54;border-radius:20px;padding:22px;box-shadow:0 20px 45px rgba(0,0,0,.5)}
+.tag{display:inline-block;font-size:.75rem;font-weight:800;color:#f5b041;background:rgba(245,176,65,.12);border:1px solid rgba(245,176,65,.4);padding:5px 10px;border-radius:99px;margin-bottom:10px}
+h1{font-size:1.6rem;margin-bottom:6px}
+.sub{color:#9aa7bd;font-size:.92rem;margin-bottom:16px}
+.bar{height:10px;background:#0e1218;border-radius:99px;overflow:hidden;margin:6px 0 18px;border:1px solid #2b3548}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#f59e0b,#4ade80);transition:.3s}
+.sw{background:#121720;border:1px solid #2b3648;border-radius:14px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.2s;user-select:none}
+.sw.on{background:#182420;border-color:#4ade80}
+.t{font-weight:700;font-size:.96rem}
+.d{font-size:.82rem;color:#8c9bb3;margin-top:2px}
+.sw.on .d{color:#86efac}
+.tg{width:46px;height:24px;background:#2b3548;border-radius:99px;position:relative;flex-shrink:0;transition:.2s}
+.tg:after{content:"";position:absolute;width:18px;height:18px;background:#cbd5e1;border-radius:50%;top:3px;left:3px;transition:.2s}
+.sw.on .tg{background:#22c55e}
+.sw.on .tg:after{transform:translateX(22px);background:#fff}
+.fin{display:none;margin-top:16px;padding:18px;border-radius:16px;background:#172520;border:1px solid #4ade80;text-align:center}
+.fin.show{display:block}
+.fin h2{color:#4ade80;font-size:1.2rem;margin-bottom:8px}
+.fin p{font-size:.94rem;line-height:1.5;color:#e2e8f0;margin-bottom:14px}
+button{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111;border:none;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer}
+.sp{position:fixed;font-size:1.4rem;pointer-events:none;animation:f 2s linear forwards}
+@keyframes f{from{transform:translateY(-20px);opacity:1}to{transform:translateY(105vh) rotate(300deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="p">
+<div class="tag">⚡ ЩИТОК ПОВАГИ</div>
+<h1>Головний пульт для баті</h1>
+<p class="sub">Увімкни всі 5 тумблерів, щоб відкрити повідомлення.</p>
+<div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700"><span>Потужність</span><span id="pt">0%</span></div>
+<div class="bar"><div class="fill" id="bf"></div></div>
+<div id="list"></div>
+<div class="fin" id="fin">
+<h2>Повна потужність: 100% ✅</h2>
+<p>Батя, дякую за допомогу, спокій і мудрі поради. З тобою завжди надійно. Міцного здоров’я і побільше спокійних днів!</p>
+<button onclick="boom(28)">Запустити іскри ✨</button>
+</div>
+</main>
+<script>
+const items=[
+["🔧 1. Золоті руки","Дякую, що навчиш і допоможеш з ремонтом."],
+["🛡️ 2. Надійна опора","З тобою спокійно, бо є на кого спертися."],
+["🧭 3. Мудрі поради","Коротко, по ділу й без зайвої води."],
+["⚡ 4. Витримка","Тримаєш себе в руках, коли все непросто."],
+["🏆 5. Приклад","Поважаю тебе і радий, що ти — мій батя."]
+],on={},L=document.getElementById("list");
+items.forEach((x,i)=>{
+const e=document.createElement("div");e.className="sw";
+e.innerHTML=`<div><div class="t">${x[0]}</div><div class="d">Натисни, щоб увімкнути</div></div><div class="tg"></div>`;
+e.onclick=()=>{
+on[i]=!on[i];e.classList.toggle("on",on[i]);
+e.querySelector(".d").textContent=on[i]?x[1]:"Натисни, щоб увімкнути";
+const c=Object.values(on).filter(Boolean).length;
+document.getElementById("bf").style.width=c*20+"%";
+document.getElementById("pt").textContent=c*20+"%";
+document.getElementById("fin").classList.toggle("show",c===5);
+if(on[i])boom(c===5?28:8);
+};L.appendChild(e);});
+function boom(n){
+const em=["⚡","✨","🔥","🛠️"];
+for(let i=0;i<n;i++){
+const s=document.createElement("div");s.className="sp";
+s.textContent=em[i%em.length];s.style.left=Math.random()*95+"vw";s.style.top="-20px";
+document.body.appendChild(s);setTimeout(()=>s.remove(),2100);
+}}
+</script>
+</body>
+</html>
